@@ -41,7 +41,7 @@ flowchart TB
 - acquire: `clientRequest.scene = 1` (Web Page Recording 모드)
 - start: `mode/web/start`, `extensionServices[].serviceName = "web_recorder_service"`, `errorHandlePolicy = "error_abort"`, `maxRecordingHour = 1`
 - recorder URL: `{recorderUrlBase}?channel={channelName}&orientation={landscape|portrait}&wbToken={채널 스코프 JWT}`
-- **wbToken**: `JwtProvider.createWhiteboardRecorderToken(channelName, ttl)`로 발급하는 STOMP 화이트보드 구독 인가용 토큰(`type=wb-recorder`, subject=채널명, **읽기 전용**). 녹화봇은 수업 참여자가 아니라 이 토큰 없이는 `/topic/lesson/{ch}/draw` 구독이 거부된다. TTL은 Agora RTC 토큰과 동일(수업+버퍼). → [화이트보드 동기화](./화이트보드-동기화.md)
+- **wbToken**: `JwtProvider.createWhiteboardRecorderToken(channelName, ttl)`로 발급하는 STOMP 화이트보드 구독 인가용 토큰(`type=wb-recorder`, subject=채널명, **읽기 전용**). 녹화봇은 수업 참여자가 아니라 이 토큰 없이는 `/topic/lesson/{ch}/draw` 구독이 거부된다. TTL은 Agora RTC 토큰과 동일(수업+버퍼). → [화이트보드 동기화](화이트보드-동기화)
 - 해상도: portrait `720×1280`, landscape `1280×720` — start 시점 값이 mp4 해상도로 확정(중간 변경 불가)
 - 파일: `avFileType = ["hls", "mp4"]`, 저장 `vendor=1`(S3), `region=10`(ap-northeast-2), prefix `lessons/recordings/{lessonId}`
 - 인증: Basic Auth (`customerId:customerSecret` Base64)
